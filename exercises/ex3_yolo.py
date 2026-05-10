@@ -2,12 +2,12 @@ import cv2
 from ultralytics import YOLO
 
 # 1. Load YOLOv8 model
-model = YOLO('yolov8n.pt')  # TODO: make sure the model file path is correct
+yolo_model = # TODO
 
-# Uncomment and pass classes=targeted_classes to model() below to disable person detection:
-# targeted_classes = [id for id, name in model.names.items() if name != 'person']
+targeted_classes = [id for id, name in yolo_model.names.items() if name != 'person']
 
 cap = cv2.VideoCapture(0)
+
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 
@@ -21,20 +21,20 @@ while True:
         break
 
     frame = cv2.flip(frame, 1)
-    annotated_frame = frame  # fallback if no detections
 
     # 2. Execute the detection on the current frame
-    results = model(frame)  # TODO: add stream=True for memory efficiency
+    # HINT: Use "classes=" as a parameter as well
+    results_yolo = # TODO
 
     # 3. Iterate through the results and generate the annotated frame
-    # HINT: Use the ".plot()" method on each result object
-    for r in results:
-        annotated_frame = r.plot()  # TODO: understand what .plot() returns and draws
-
+    # HINT: Use the ".plot()" method
+    for result_yolo in results_yolo:
+        # TODO
+    
     cv2.imshow(win_name, annotated_frame)
 
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
 cap.release()
-cv2.destroyAllWindows()
+cv2.destroyAllWindows
