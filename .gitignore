@@ -30,3 +30,7 @@ Thumbs.db
 
 CLAUDE.md 
 *.pdf
+
+/report
+
+challenge/final_challenge_listing.py

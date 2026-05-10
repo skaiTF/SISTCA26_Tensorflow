@@ -96,7 +96,7 @@ def main():
                     height, width = frame.shape[:2]
 
                     for landmark in hand_landmarks:
-                        x = int(landmark.x * weight)
+                        x = int(landmark.x * width)
                         y = int(landmark.y * height)
 
                         cv2.circle(frame, (x, y), 4,
@@ -142,5 +142,8 @@ def main():
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
 
-    cv2.release()
+    cap.release()
     cv2.destroyAllWindows()
+
+if __name__ == "__main__":
+    main()
