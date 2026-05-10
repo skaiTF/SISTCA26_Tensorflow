@@ -40,7 +40,7 @@ while True:
 
     # ===== [ EXHIBITION ] ================================================================================================
     # Window with guide
-    cv2.imshow("Original Feed with Guide", frame)
+    cv2.imshow("Feed", frame)
     
     # Secondary window of what the system sees internally
     cv2.imshow("Processing", gray_frame)

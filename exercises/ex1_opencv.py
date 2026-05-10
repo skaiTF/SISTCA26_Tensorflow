@@ -14,16 +14,13 @@ while True:
     # 2. Define the rectangle on the center of the screen
     # HINT: Use 'cv2.rectangle(frame, point1, point2, color, thickness)
     height, width = frame.shape[:2]
-    initial_point = # TODO
-    final_point = # TODO
-
-    color = (0, 255, 0)
-    thickness = 2
+    x1, y1 = # TODO
+    x2, y2 = # TODO
 
     cv2.rectangle( ... )
 
-    cv2.putText(frame, "Put your hand/object here", (final_point[0], initial_point[1] - 10),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, thickness)
+    cv2.putText(frame, "Put your hand/object here", (x2, y1 - 10),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
     
     cv2.imshow("Feed", frame)
     cv2.imshow("Processing", gray_frame)

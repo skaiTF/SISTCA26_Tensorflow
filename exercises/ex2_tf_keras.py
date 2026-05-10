@@ -17,12 +17,8 @@ while True:
     frame = cv2.flip(frame, 1)
 
     height, width = frame.shape[:2]
-    initial_point = (width // 4, height // 4) 
-    final_point = (3 * width // 4, 3 * height // 4)
-
-    color = (0, 255, 0)
-    color2 = (255, 0, 0)
-    thickness = 2
+    x1, y1 = width // 4, height // 4
+    x2, y2 = 3 * width // 4, 3 * height // 4
 
     # 1. Extract the Region of Interest (ROI) based on the calculated points
     # HINT: ROI is calculated using [x2:y2, x1:y1]
@@ -41,11 +37,11 @@ while True:
     label = # TODO
     confidence = # TODO
 
-    cv2.rectangle(frame, initial_point, final_point, color, thickness)
+    cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
 
-    result_text = f"Detected: {label} ({confidence*100:.1f}%)"
-    cv2.putText(frame, result_text, (initial_point[0], initial_point[1] -10),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.6, color2, thickness)
+    result_text = f"{label} ({confidence*100:.1f}%)"
+    cv2.putText(frame, result_text, (x1, y1 -10),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 0, 0), 2)
     
     cv2.imshow("Integrated System (OpenCV + TensorFlow)", frame)
 

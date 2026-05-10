@@ -32,8 +32,8 @@ while True:
     height, width = frame.shape[:2]
     
     # Definition of the rectangle's points in order for it to occupy the central part of the feed
-    x1, y1 = (width // 4, height // 4)
-    x2, y2 = (3 * width // 4, 3 * height // 4)
+    x1, y1 = width // 4, height // 4
+    x2, y2 = 3 * width // 4, 3 * height // 4
 
     # ===== [ AI WORK ] ===================================================================================================
     # Image slicing to send only the rectangle to the AI
